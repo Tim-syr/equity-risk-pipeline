@@ -28,3 +28,6 @@ A ticker whose reference row is missing or rejected is loaded under the unknown 
 
 ### When running a check, we manually look for a correctly intercepted missing ticker in dim_asset
 As said in the previous entry, we may have an unknown ticker with asset_id = -1. In step4_coherence.sql in checks, we check whether that unknown ticker has a rejected row in rejected_rows. However, that has to be done manually since we can't join on an unknown ticker (since a rejected row keeps its original values, its ticker can be empty or un-normalised, so it can't be joined to raw_prices). Furthermore, looking through it can get tricky if the table of rejected rows gets bigger over time, and because it also keeps old entries stored. A "last_update" field could be a first step towards fixing that issue.
+
+### Adding or removing a ticker from the defined ticker_list causes check incoherence
+For example, number_of_entries_in_fact_table check from step4_coherence.sql would be lower than expected, because we would have less entries for a new ticker, or not enough for a removed one. That gap has to be calculated beforehand in order to have the correct reading of the outputs of that test.
