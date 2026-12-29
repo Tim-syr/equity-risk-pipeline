@@ -72,7 +72,7 @@ raw_prices + daily_metrics + dim_date + dim_asset ──► fact_daily_prices �
 | 1 | Database foundation, idempotent ingestion | done |
 | 2 | Data quality, rejects, reference file reconciliation | done |
 | 3 | Financial indicators and tests | done |
-| 4 | Star schema | in progress: tables, loads and view written and tested on a local PostgreSQL, not yet applied on Neon; coherence checks to write |
+| 4 | Star schema, coherence checks | done |
 | 5–6 | Power BI reporting | to do |
 | 7 | Automation (GitHub Actions) | to do |
 | 8 | Documentation and finalisation | to do |
@@ -92,7 +92,9 @@ Calculated indicators are `DOUBLE PRECISION`.
 
 ### Star schema (step 4)
 
-Written and tested on a local PostgreSQL, not yet applied on Neon.
+Coherence checks for the model are in `sql/checks/step4_coherence.sql`: every fact date
+exists in `dim_date`, every ticker on the unknown member is explained by a reference reject,
+and the fact table holds one row per asset and trading day.
 
 | Table | Role | Content | Key |
 |---|---|---|---|
@@ -129,7 +131,8 @@ Empty cells become `NULL` before validation. A rejected row is stored with its o
 data/   reference_assets.csv, the hand-typed, deliberately messy reference file
 docs/   decisions, difficulties
 scripts/ one-off utilities, not part of the pipeline (check_connection.py: database reachability check)
-sql/    numbered migration scripts (tables, seed data, view), applied in order
+sql/    numbered migration scripts (tables, seed data, view), applied in order;
+        sql/checks/ holds read-only coherence queries, run after the pipeline
 src/    pipeline code (config, extract, validate, reconcile, transform, load, main)
 tests/  pytest suite for the financial indicators (transform.py)
 ```
