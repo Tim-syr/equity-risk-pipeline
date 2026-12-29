@@ -1,0 +1,199 @@
+table 'public v_portfolio_overview'
+	lineageTag: f7da8575-7e78-4040-9d4a-df86655c50e7
+
+	measure Close_sum = ```
+			SUM('public v_portfolio_overview'[close]) 
+			```
+		lineageTag: b7f4f318-3459-4f03-9bde-2436e30718d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'First day price' =
+			
+			VAR first_day =
+			    CALCULATE(MIN('public v_portfolio_overview'[full_date]), ALLSELECTED('public v_portfolio_overview'[full_date]))
+			RETURN
+			    CALCULATE('public v_portfolio_overview'[Close_sum] , 'public v_portfolio_overview'[full_date] = first_day)
+		lineageTag: 283e5d64-2edc-469a-8c47-0c96d5438152
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure base_100_price = DIVIDE([Close_sum], [First day price])*100
+		lineageTag: 9990eff2-5a7c-4c4d-95d3-f90fffabefbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last day price' =
+			
+			VAR last_day =
+			    CALCULATE(MAX('public v_portfolio_overview'[full_date]), ALLSELECTED('public v_portfolio_overview'[full_date]))
+			RETURN
+			    CALCULATE('public v_portfolio_overview'[Close_sum] , 'public v_portfolio_overview'[full_date] = last_day)
+		lineageTag: cd4563eb-95ba-4c54-8e59-53dd28e52b36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Performance = DIVIDE([Last day price], [First day price]) -1
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 3d75ea7b-1772-47d9-a793-b25dbae02c05
+
+	measure Volatility = AVERAGE('public v_portfolio_overview'[volatility_21])
+		lineageTag: 85d836b3-ea8a-4ca9-a0f2-68463813b838
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current volatility' =
+			
+			VAR last_day =
+			    CALCULATE(MAX('public v_portfolio_overview'[full_date]), ALLSELECTED('public v_portfolio_overview'[full_date]))
+			RETURN
+			    CALCULATE('public v_portfolio_overview'[Volatility], 'public v_portfolio_overview'[full_date] = last_day)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 03cbab08-6bfa-45bc-bf33-26f2ac4e5c49
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59ca507f-4871-46ff-98d1-ab6651292339
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 93270592-a443-47bc-93ca-249c33771ab0
+			defaultHierarchy: LocalDateTable_c6c6a0c3-4d66-4ff0-a0ce-2b15676f3ba3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 51f1ebbd-6af2-4b24-88a3-cbb1860418eb
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4de068a5-bb88-4b6e-ada4-bff747ff2c50
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 13cb7187-dfb2-43e7-b7f4-a026af005881
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_trading_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ccf12cc8-f5af-467f-b36f-7c96de6d96b2
+		summarizeBy: none
+		sourceColumn: is_trading_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker
+		dataType: string
+		lineageTag: b3717cd6-48d4-484b-b607-060e7748237c
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: c8c23700-1390-46c4-8532-453e079e62c0
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 15fc38c4-b2ca-4e1e-9d73-d4e6829487be
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 1d560d54-09b0-4ebe-a360-8fd92c9dcfe0
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column close
+		dataType: double
+		lineageTag: 4e51809f-ff06-475e-8941-9e91befe8d13
+		summarizeBy: sum
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 026c6f94-9b50-4c26-96d3-4b9e895a1ae6
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column log_change
+		dataType: double
+		lineageTag: feb9168a-8e1e-467c-812d-f2dc85b03b30
+		summarizeBy: sum
+		sourceColumn: log_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volatility_21
+		dataType: double
+		lineageTag: 2b6a547a-2bb1-4e5e-9f0e-dc231b61a9df
+		summarizeBy: sum
+		sourceColumn: volatility_21
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column drawdown
+		dataType: double
+		lineageTag: 45b77464-85d9-4c8b-b12d-bfa48598efb0
+		summarizeBy: sum
+		sourceColumn: drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_portfolio_overview' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("ep-winter-surf-ax696ruk.c-4.us-east-2.aws.neon.tech", "base"),
+				    public_v_portfolio_overview = Source{[Schema="public",Item="v_portfolio_overview"]}[Data]
+				in
+				    public_v_portfolio_overview
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

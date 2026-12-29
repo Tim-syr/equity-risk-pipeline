@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "portfolio_overview"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d28151de-dd65-4851-9541-90a27e1b3b7e"
+  }
+}

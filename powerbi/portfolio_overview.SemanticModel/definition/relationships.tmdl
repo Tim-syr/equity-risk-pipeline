@@ -1,0 +1,5 @@
+relationship 93270592-a443-47bc-93ca-249c33771ab0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public v_portfolio_overview'.full_date
+	toColumn: LocalDateTable_c6c6a0c3-4d66-4ff0-a0ce-2b15676f3ba3.Date
+

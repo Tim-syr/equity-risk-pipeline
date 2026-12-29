@@ -1,0 +1,21 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public v_portfolio_overview"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public v_portfolio_overview'
+ref table DateTableTemplate_cf948283-eceb-4b38-9688-896d27f1a20d
+ref table LocalDateTable_c6c6a0c3-4d66-4ff0-a0ce-2b15676f3ba3
+
+ref cultureInfo fr-FR
+
