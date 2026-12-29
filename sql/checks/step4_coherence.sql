@@ -5,6 +5,7 @@ WHERE dim_date.date_id IS NULL;
 -- expected result: 0 (there shouldn't be a date registered to an entry that doesn't have a match in dim_date)
 
 
+
 SELECT COUNT(*) AS number_of_entries_of_an_unknown_company
 FROM fact_daily_prices
 WHERE asset_id = -1;
@@ -23,3 +24,14 @@ GROUP BY raw_prices.ticker;
 SELECT raw_data, rejection_reason
 FROM rejected_rows
 WHERE source = 'reference_assets';
+
+
+
+SELECT COUNT(*) AS number_of_entries_in_fact_table
+FROM fact_daily_prices;
+SELECT (SELECT COUNT(DISTINCT asset_id) FROM fact_daily_prices) * 
+(SELECT COUNT(DISTINCT date_id) FROM dim_date WHERE is_trading_day AND date_id BETWEEN (SELECT MIN(date_id) FROM fact_daily_prices) AND (SELECT MAX(date_id) FROM fact_daily_prices)) 
+AS expected_number_of_entries_in_fact_table;
+-- expected the same number twice. 
+-- A lower actual number of entries means that some days are skipped. It can be an issue or an added ticker in the process (see Known_issues.md)
+-- A higher actual number means prices on closed days.
