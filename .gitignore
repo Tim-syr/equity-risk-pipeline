@@ -7,3 +7,7 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .idea/
+
+# Power BI project: imported data cache and per-user settings
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
