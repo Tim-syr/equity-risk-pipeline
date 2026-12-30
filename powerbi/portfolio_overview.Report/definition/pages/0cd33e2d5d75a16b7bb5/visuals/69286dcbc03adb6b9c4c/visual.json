@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "69286dcbc03adb6b9c4c",
   "position": {
-    "x": 1282.4316109422493,
-    "y": 0,
+    "x": 1304.3161094224924,
+    "y": 440.60790273556228,
     "z": 0,
-    "height": 463.951367781155,
-    "width": 637.56838905775078,
+    "height": 639.02735562310033,
+    "width": 615.68389057750755,
     "tabOrder": 0
   },
   "visual": {
@@ -51,7 +51,8 @@
                 }
               },
               "queryRef": "Sum(public v_portfolio_overview.volume)",
-              "nativeQueryRef": "Somme de volume"
+              "nativeQueryRef": "Shares traded",
+              "displayName": "Shares traded"
             }
           ]
         }
@@ -80,6 +81,99 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volume traded by sector'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c0e174fd205447003901",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "sector"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4e79597e00ce399dd015",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public v_portfolio_overview"
+                  }
+                },
+                "Property": "volume"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

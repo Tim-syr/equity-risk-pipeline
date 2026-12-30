@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c2d88b96e045206e0985",
   "position": {
-    "x": 1282,
-    "y": 464,
+    "x": 1304.3161094224924,
+    "y": 0,
     "z": 2000,
-    "height": 616,
-    "width": 638,
+    "height": 417.26443768996961,
+    "width": 615.68389057750755,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "public v_portfolio_overview.ticker",
-              "nativeQueryRef": "ticker"
+              "nativeQueryRef": "Ticker",
+              "displayName": "Ticker"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "public v_portfolio_overview.Last day price",
-              "nativeQueryRef": "Last day price"
+              "nativeQueryRef": "Last close (€)",
+              "displayName": "Last close (€)"
             },
             {
               "field": {
@@ -69,10 +71,28 @@
                 }
               },
               "queryRef": "public v_portfolio_overview.Current volatility",
-              "nativeQueryRef": "Current volatility"
+              "nativeQueryRef": "Volatility (21 days, annualised)",
+              "displayName": "Volatility (21 days, annualised)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public v_portfolio_overview"
+                  }
+                },
+                "Property": "ticker"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -88,6 +108,54 @@
             }
           }
         }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Summary per asset'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -95,35 +163,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "086fef4223225caec331",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "Performance"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "47525a963ac075e1c010",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "Current volatility"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4fc74703413eb908d973",
+        "name": "214fa499b86010e95046",
         "field": {
           "Column": {
             "Expression": {
@@ -137,7 +177,8 @@
         "type": "Categorical"
       },
       {
-        "name": "1915f1b50b0996760e8c",
+        "name": "757a00df82c8aa55aac9",
+        "displayName": "Last close (€)",
         "field": {
           "Measure": {
             "Expression": {
@@ -146,6 +187,35 @@
               }
             },
             "Property": "Last day price"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f3bfc4530ee70e1605c0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Performance"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ec5ccf8de2dab098d88a",
+        "displayName": "Volatility (21 days, annualised)",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Current volatility"
           }
         },
         "type": "Advanced"

@@ -1,2 +1,3156 @@
 cultureInfo fr-FR
 
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "public_v_portfolio_overview": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "public v_portfolio_overview": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.full_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "full_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "full date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full_date": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "full moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "full period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "complete date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "entire date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "whole date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "VariationSource": "full_date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hiérarchie de date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hiérarchie de moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hiérarchie de period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.full_date.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "VariationSource": "full_date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full date année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full moment année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "complete date année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "entire date année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "whole date année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "full period année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.full_date.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "VariationSource": "full_date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full date trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full moment trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "complete date trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "entire date trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "whole date trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "full period trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.full_date.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "VariationSource": "full_date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full date mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full moment mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "complete date mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "entire date mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "whole date mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "full period mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.full_date.jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "VariationSource": "full_date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full date jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "full moment jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "complete date jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "entire date jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "whole date jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "full period jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "public_v_portfolio_overview.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.is_trading_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "is_trading_day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is trading day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_trading_day": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "trading day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.ticker": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "ticker"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ticker": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.company_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "company_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "company name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "company_name": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "company": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "co": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "corp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "corporation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "corps": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "employer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "enterprise": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "company nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "company title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "company label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "company tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.sector": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "sector"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sector": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subdivision": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "division": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "segment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "area": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "part": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "region": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "zone": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "district": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.country": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "country"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "country": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.close": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "close"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "close": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "local": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "neighboring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "intimate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "familiar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "dear": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "loving": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "friendly": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "warm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.volume": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "volume"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "volume": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "capacity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "size": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "bulk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "tome": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "book": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "work": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.log_change": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "log_change"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "log change": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "log_change": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "change": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "log alteration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log modification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log variation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log transformation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log revolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log conversion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log adjustment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "log amendment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "alteration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "modification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.volatility_21": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "volatility_21"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "volatility 21": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "volatility_21": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.drawdown": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "drawdown"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "drawdown": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.close_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Close_sum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "close sum": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Close_sum": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "close summation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "close aggregation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "close total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "close aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "close amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.first_day_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "First day price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "first day price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "day price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "first day value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day fee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day bill": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day expense": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first day outlay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.base_100_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "base_100_price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "base 100 price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "base_100_price": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "100 price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "base 100 value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 fee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 bill": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 expense": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "base 100 outlay": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.last_day_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Last day price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "last day price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "day price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "end day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "final day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "closing day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "concluding day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "finishing day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "former day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "latest day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "latter day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "past day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "remaining day price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Last close (€)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.performance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Performance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "performance": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "presentation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "recital": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "enactment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "act": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "routine": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "concert": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "piece": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "implementation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "execution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "operation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.volatility": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Volatility"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "volatility": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "instability": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "unpredictability": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "precariousness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "explosiveness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "capriciousness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "hot-bloodedness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "impulsiveness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.current_volatility": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Current volatility"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "current volatility": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "latest volatility": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "contemporary volatility": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "present volatility": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "current instability": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "current unpredictability": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "current precariousness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "current explosiveness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "current capriciousness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "current hot-bloodedness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current impulsiveness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "Volatility (21 days, annualised)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "public_v_portfolio_overview_full_date_hiérarchie_de_date_has_public_v_portfolio_overview_full_date_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.jour": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_jour"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_hiérarchie_de_date_has_public_v_portfolio_overview_full_date_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.mois": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_moises"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_hiérarchie_de_date_has_public_v_portfolio_overview_full_date_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.trimestre": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_trimestres"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_hiérarchie_de_date_has_public_v_portfolio_overview_full_date_année": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.année": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_années"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_has_hiérarchie_de_date": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.hiérarchie_de_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "full_dates_have_hiérarchie_de_dates"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_current_volatility": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.current_volatility": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.current_volatility"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.current_volatility"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_current_volatility"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_volatility": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.volatility": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.volatility"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.volatility"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_volatility"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_performance": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.performance": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.performance"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.performance"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_performance"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_last_day_price": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.last_day_price": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.last_day_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.last_day_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_last_day_price"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "public_v_portfolio_overview.last_day_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "last_day_price_indicates_how_expensive_public_v_portfolio_overviews_are"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_base_100_price": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.base_100_price": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.base_100_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.base_100_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_base_100_price"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "public_v_portfolio_overview.base_100_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "base_100_price_indicates_how_expensive_public_v_portfolio_overviews_are"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_first_day_price": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.first_day_price": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.first_day_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.first_day_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_first_day_price"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "public_v_portfolio_overview.first_day_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "first_day_price_indicates_how_expensive_public_v_portfolio_overviews_are"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_close_sum": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.close_sum": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.close_sum"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.close_sum"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_close_sum"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_drawdown": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.drawdown": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.drawdown"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.drawdown"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_drawdowns"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_volatility_21": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.volatility_21": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.volatility_21"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.volatility_21"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_volatility_21"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_log_change": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.log_change": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.log_change"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.log_change"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_log_changes"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_volume": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.volume": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.volume"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.volume"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_volumes"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_close": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.close": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.close"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.close"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_closes"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_country": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.country": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.country"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.country"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_countries"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_sector": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.sector": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.sector"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.sector"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_sectors"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_company_name": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.company_name": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.company_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.company_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_company_names"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_ticker": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.ticker": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.ticker"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.ticker"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_tickers"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_is_trading_day": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.is_trading_day": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.is_trading_day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.is_trading_day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_is_trading_days"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.month": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_months"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.quarter": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_quarters"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.year": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_years"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_full_date": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_full_dates"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_in_country": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.country": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.country"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "public_v_portfolio_overview.country"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.country"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_are_in_countries"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_année_has_public_v_portfolio_overview_full_date_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.année": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.année"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.trimestre": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.année"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "années_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_années"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_années"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_trimestre_has_public_v_portfolio_overview_full_date_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.trimestre": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.trimestre"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.mois": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_moises"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_full_date_mois_has_public_v_portfolio_overview_full_date_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview.full_date.mois": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.mois"
+			          }
+			        },
+			        "public_v_portfolio_overview.full_date.jour": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.full_date.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_jour"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.jour"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_have_moises"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview.full_date.jour"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.full_date.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_are_in_moises"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+
