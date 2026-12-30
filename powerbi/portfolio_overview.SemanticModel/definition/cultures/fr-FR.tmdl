@@ -1960,6 +1960,293 @@ cultureInfo fr-FR
 			          }
 			        }
 			      ]
+			    },
+			    "public_v_portfolio_overview.max_drawdown_over_selected_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Max drawdown over selected period"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "max drawdown over selected period": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "maximum drawdown over selected period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "Max drawdown": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.annualised_return": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "Annualised_return"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "annualised return": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Annualised_return": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "return": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "annualised reappearance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "annualised reoccurrence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "annualised homecoming": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "annualised arrival": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "reappearance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "reoccurrence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "homecoming": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "arrival": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "annualised revenue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "revenue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview.drawdown_over_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "public v_portfolio_overview",
+			          "ConceptualProperty": "drawdown over time"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "drawdown over time": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "over time": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "over duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "over timetable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "drawdown over duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "drawdown over interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "drawdown over moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "drawdown over period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "drawdown over timetable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
@@ -2125,6 +2412,105 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "full_dates_have_hiérarchie_de_dates"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_drawdown_over_time": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.drawdown_over_time": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.drawdown_over_time"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.drawdown_over_time"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_drawdown_over_time"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_annualised_return": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.annualised_return": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.annualised_return"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.annualised_return"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_annualised_return"
+			        }
+			      ]
+			    },
+			    "public_v_portfolio_overview_has_max_drawdown_over_selected_period": {
+			      "Binding": {
+			        "ConceptualEntity": "public v_portfolio_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "public_v_portfolio_overview": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview"
+			          }
+			        },
+			        "public_v_portfolio_overview.max_drawdown_over_selected_period": {
+			          "Target": {
+			            "Entity": "public_v_portfolio_overview.max_drawdown_over_selected_period"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "public_v_portfolio_overview"
+			            },
+			            "Object": {
+			              "Role": "public_v_portfolio_overview.max_drawdown_over_selected_period"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "public_v_portfolio_overviews_have_max_drawdown_over_selected_period"
 			        }
 			      ]
 			    },

@@ -78,9 +78,8 @@ table 'public v_portfolio_overview'
 			    VAR peak_so_far = CALCULATE(MAX('public v_portfolio_overview'[close]), 'public v_portfolio_overview'[full_date] >= first_day && 'public v_portfolio_overview'[full_date] <= this_day)
 			    VAR close_today = [Close_sum]
 			    RETURN DIVIDE(close_today, peak_so_far) - 1
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 76a57949-9578-4539-af72-107805391099
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column full_date
 		dataType: dateTime

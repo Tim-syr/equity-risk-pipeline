@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "7eea555d016aa23a06c0",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 1063.3333333333335,
+    "y": 431.66666666666669,
     "z": 1001,
-    "height": 440.60790273556228,
-    "width": 833.06990881458967,
+    "height": 648.33333333333337,
+    "width": 856.66666666666674,
     "tabOrder": 1001
   },
   "visual": {
@@ -83,11 +83,27 @@
                 }
               },
               "queryRef": "public v_portfolio_overview.Annualised_return",
-              "nativeQueryRef": "Annualised_return"
+              "nativeQueryRef": "Annualised return",
+              "displayName": "Annualised return"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -122,20 +138,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "4c4cb029000e69028508",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "ticker"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "d63ba0a50037480ae5e7",
         "field": {
           "Measure": {
@@ -164,7 +166,21 @@
         "type": "Advanced"
       },
       {
-        "name": "6c077120d8cd3203a46c",
+        "name": "0f43dd8a19a00d926cb2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "ticker"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "479208f6c16107242557",
         "field": {
           "Column": {
             "Expression": {

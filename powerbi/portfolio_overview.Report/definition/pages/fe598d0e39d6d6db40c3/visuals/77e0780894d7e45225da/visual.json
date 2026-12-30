@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "77e0780894d7e45225da",
   "position": {
-    "x": 1572.7659574468084,
-    "y": 662.370820668693,
+    "x": 1063.5866261398176,
+    "y": 0,
     "z": 1003,
-    "height": 417.26443768996961,
-    "width": 347.2340425531915,
+    "height": 411.42857142857144,
+    "width": 129.84802431610942,
     "tabOrder": 1003
   },
   "visual": {
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "public v_portfolio_overview.ticker",
-              "nativeQueryRef": "ticker",
-              "active": true
+              "nativeQueryRef": "Ticker",
+              "active": true,
+              "displayName": "Ticker"
             }
           ]
         }
@@ -81,7 +82,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'CAP'"
+                                "Value": "'BNP'"
                               }
                             }
                           ]
