@@ -138,42 +138,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c0e174fd205447003901",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "sector"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "4e79597e00ce399dd015",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "public v_portfolio_overview"
-                  }
-                },
-                "Property": "volume"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

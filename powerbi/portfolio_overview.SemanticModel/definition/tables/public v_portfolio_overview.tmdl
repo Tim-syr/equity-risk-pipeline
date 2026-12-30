@@ -38,9 +38,8 @@ table 'public v_portfolio_overview'
 		lineageTag: 3d75ea7b-1772-47d9-a793-b25dbae02c05
 
 	measure Volatility = AVERAGE('public v_portfolio_overview'[volatility_21])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 85d836b3-ea8a-4ca9-a0f2-68463813b838
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Current volatility' =
 			
@@ -50,6 +49,25 @@ table 'public v_portfolio_overview'
 			    CALCULATE('public v_portfolio_overview'[Volatility], 'public v_portfolio_overview'[full_date] = last_day)
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 03cbab08-6bfa-45bc-bf33-26f2ac4e5c49
+
+	measure 'Max drawdown over selected period' =
+			
+			VAR first_day =
+			    CALCULATE(MIN('public v_portfolio_overview'[full_date]), ALLSELECTED('public v_portfolio_overview'[full_date]))
+			RETURN
+			    MINX(
+			        ALLSELECTED('public v_portfolio_overview'[full_date]),
+			        VAR this_day = 'public v_portfolio_overview'[full_date]
+			        VAR peak_so_far = CALCULATE(MAX('public v_portfolio_overview'[close]), 'public v_portfolio_overview'[full_date] >= first_day && 'public v_portfolio_overview'[full_date] <= this_day)
+			        VAR close_today = [Close_sum]
+			        RETURN DIVIDE(close_today, peak_so_far) - 1
+			    )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 676770b4-9f51-49e5-8353-79488ea45e44
+
+	measure Annualised_return = POWER(1+ [Performance], DIVIDE(252 ,COUNTROWS(ALLSELECTED('public v_portfolio_overview'[full_date])))) -1
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 54941978-c056-43dd-97cf-237f1e9c0f9f
 
 	column full_date
 		dataType: dateTime

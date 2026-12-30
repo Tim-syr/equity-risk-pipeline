@@ -163,20 +163,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "214fa499b86010e95046",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "ticker"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "757a00df82c8aa55aac9",
         "displayName": "Last close (€)",
         "field": {
@@ -187,20 +173,6 @@
               }
             },
             "Property": "Last day price"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f3bfc4530ee70e1605c0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "Performance"
           }
         },
         "type": "Advanced"

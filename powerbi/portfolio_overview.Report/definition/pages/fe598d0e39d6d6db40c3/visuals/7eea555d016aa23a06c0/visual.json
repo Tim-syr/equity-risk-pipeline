@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7eea555d016aa23a06c0",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1001,
+    "height": 901.64133738601822,
+    "width": 1063.5866261398176,
+    "tabOrder": 1001
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.ticker",
+              "nativeQueryRef": "ticker",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "sector"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.sector",
+              "nativeQueryRef": "sector"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "Volatility"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.Volatility",
+              "nativeQueryRef": "Volatility",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "Annualised_return"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.Annualised_return",
+              "nativeQueryRef": "Annualised_return"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4c4cb029000e69028508",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "ticker"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d63ba0a50037480ae5e7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Volatility"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d82d8fdfac56560c9a39",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Annualised_return"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6c077120d8cd3203a46c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "sector"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c6e6f878b00d7dab6525",
+  "position": {
+    "x": 1063.5866261398176,
+    "y": 0,
+    "z": 1000,
+    "height": 440.60790273556228,
+    "width": 784.92401215805467,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.ticker",
+              "nativeQueryRef": "ticker"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "Performance"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.Performance",
+              "nativeQueryRef": "Performance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "Volatility"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.Volatility",
+              "nativeQueryRef": "Volatility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public v_portfolio_overview"
+                    }
+                  },
+                  "Property": "Max drawdown over selected period"
+                }
+              },
+              "queryRef": "public v_portfolio_overview.Max drawdown over selected period",
+              "nativeQueryRef": "Max drawdown over selected period"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public v_portfolio_overview"
+                  }
+                },
+                "Property": "ticker"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "edfa1f25990066218697",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "ticker"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "20e123950072dcea8823",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Performance"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9594f91edb2d40200529",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Volatility"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "722623823aa7a0129915",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public v_portfolio_overview"
+              }
+            },
+            "Property": "Max drawdown over selected period"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

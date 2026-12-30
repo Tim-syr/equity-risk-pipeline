@@ -93,23 +93,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "03c4fd233b7a4bc12b8a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "public v_portfolio_overview"
-              }
-            },
-            "Property": "full_date"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
