@@ -2,8 +2,9 @@
 
 A data pipeline that ingests daily equity prices for ten CAC 40 companies, controls their
 quality, reconciles them with a deliberately imperfect reference file, and loads everything
-into a hosted PostgreSQL database. It then computes daily risk indicators and models
-everything as a star schema. Power BI reporting and automation come next.
+into a hosted PostgreSQL database. It then computes daily risk indicators, models
+everything as a star schema, and reports on it in a two-page Power BI report. Automation
+comes next.
 
 This is a portfolio project built over a few months while preparing applications for a data
 apprenticeship. Every design choice is recorded in [docs/Decisions.md](docs/Decisions.md),
@@ -18,7 +19,8 @@ and the problems met along the way in [docs/Difficulties.md](docs/Difficulties.m
 - Pydantic 2.13
 - yfinance 1.7
 - pytest 9.2
-- Planned: Power BI, GitHub Actions
+- Power BI Desktop (`.pbip` project format, DAX measures)
+- Planned: GitHub Actions
 
 ## How it works
 
@@ -26,32 +28,39 @@ There are three flows. The first two share one `rejected_rows` table.
 
 **Prices**, run by `src/main.py` (`call_pipeline`):
 
-```
-yfinance ──► extract.py ──► validate.py ──► load.py ──► raw_prices
-             fetch 5 years   Pydantic          upsert
-             per ticker      checks per row       │
-                  │               │               │
-                  └── no data ────┴── invalid ────┴──► rejected_rows
+```mermaid
+flowchart LR
+    yf(["yfinance"]) --> extract["extract.py<br/>fetch 5 years per ticker"]
+    extract --> validate["validate.py<br/>Pydantic checks per row"]
+    validate --> load["load.py<br/>upsert"]
+    load --> raw[("raw_prices")]
+    extract -- "no data" --> rej[("rejected_rows")]
+    validate -- "invalid" --> rej
 ```
 
 **Reference data**, run on demand (`upsert_reference_assets` in `src/main.py`):
 
-```
-data/reference_assets.csv ──► reconcile.py ──► load.py ──► company_information ──► dim_asset
-                              normalise with    upsert                              upsert (SQL)
-                              pandas, validate       │
-                              with Pydantic          │
-                                   └── invalid ──────┴──► rejected_rows
+```mermaid
+flowchart LR
+    csv["data/reference_assets.csv"] --> rec["reconcile.py<br/>normalise with pandas,<br/>validate with Pydantic"]
+    rec --> load["load.py<br/>upsert"]
+    load --> ci[("company_information")]
+    ci -- "upsert (SQL)" --> da[("dim_asset")]
+    rec -- "invalid" --> rej[("rejected_rows")]
 ```
 
-**Indicators and star schema**, run by `src/main.py` after the prices:
+**Indicators, star schema and reporting**, run by `src/main.py` after the prices:
 
-```
-raw_prices ──► transform.py ──► daily_metrics
-               log change, 21-day volatility, drawdown (pandas)
-
-raw_prices + daily_metrics + dim_date + dim_asset ──► fact_daily_prices ──► v_portfolio_overview
-                                                      upsert (SQL)           view for Power BI
+```mermaid
+flowchart LR
+    raw[("raw_prices")] --> tr["transform.py<br/>log change, 21-day volatility,<br/>drawdown (pandas)"]
+    tr --> dm[("daily_metrics")]
+    raw --> fact[("fact_daily_prices<br/>upsert (SQL)")]
+    dm --> fact
+    dd[("dim_date")] --> fact
+    da[("dim_asset")] --> fact
+    fact --> view["v_portfolio_overview<br/>view"]
+    view --> pbi(["Power BI report"])
 ```
 
 ### Design principles
@@ -73,9 +82,30 @@ raw_prices + daily_metrics + dim_date + dim_asset ──► fact_daily_prices �
 | 2 | Data quality, rejects, reference file reconciliation | done |
 | 3 | Financial indicators and tests | done |
 | 4 | Star schema, coherence checks | done |
-| 5–6 | Power BI reporting | to do |
+| 5–6 | Power BI reporting: overview and risk pages | done |
 | 7 | Automation (GitHub Actions) | to do |
 | 8 | Documentation and finalisation | to do |
+
+## Reporting
+
+A Power BI report in Import mode, connected to the `v_portfolio_overview` view only: the
+joins live once, in versioned SQL, and the report sees readable columns. The report is
+saved as a `.pbip` project in `powerbi/`, so its definition is plain text under version
+control. A PDF export is in [docs/report.pdf](docs/report.pdf).
+
+Every figure follows the period slicer: prices are rebased to 100 on the first selected day,
+and performance, volatility and drawdown are computed over the selected period.
+
+**Overview page**: prices rebased to 100, a summary per asset (last close, performance,
+current 21-day volatility) and the volume traded by sector, in number of shares.
+
+![Overview page](docs/screenshots/overview.png)
+
+**Risk page**: annualised return against average volatility per asset, maximum drawdown
+over the period, the drawdown curve of one selected asset (measured from its highest close
+so far in the period), and a red alert on assets whose average volatility is 25 % or more.
+
+![Risk page](docs/screenshots/risk.png)
 
 ## Data model
 
@@ -129,7 +159,8 @@ Empty cells become `NULL` before validation. A rejected row is stored with its o
 
 ```
 data/   reference_assets.csv, the hand-typed, deliberately messy reference file
-docs/   decisions, difficulties
+docs/   decisions, difficulties, known issues, PDF export of the report, screenshots
+powerbi/ Power BI report as a .pbip project (report pages and semantic model with the DAX measures)
 scripts/ one-off utilities, not part of the pipeline (check_connection.py: database reachability check)
 sql/    numbered migration scripts (tables, seed data, view), applied in order;
         sql/checks/ holds read-only coherence queries, run after the pipeline
@@ -157,6 +188,9 @@ tests/  pytest suite for the financial indicators (transform.py)
    ```
    python src/main.py
    ```
+6. Open `powerbi/portfolio_overview.pbip` in Power BI Desktop. The data source points to
+   the author's database: change it to yours in *Transform data → Data source settings*,
+   enter your credentials, then refresh.
 
 The tickers, the sector mapping and the data sources are configured in `src/config.py`.
 
