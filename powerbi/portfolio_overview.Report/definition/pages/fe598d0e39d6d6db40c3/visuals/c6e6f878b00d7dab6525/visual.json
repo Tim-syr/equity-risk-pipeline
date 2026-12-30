@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c6e6f878b00d7dab6525",
   "position": {
-    "x": 1063.5866261398176,
-    "y": 0,
+    "x": 0,
+    "y": 471.24620060790272,
     "z": 1000,
     "height": 440.60790273556228,
     "width": 784.92401215805467,
@@ -100,6 +100,28 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk summary'"
                 }
               }
             }

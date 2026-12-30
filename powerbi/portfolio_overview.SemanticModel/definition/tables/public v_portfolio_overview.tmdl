@@ -69,6 +69,19 @@ table 'public v_portfolio_overview'
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 54941978-c056-43dd-97cf-237f1e9c0f9f
 
+	measure 'drawdown over time' =
+			
+			VAR first_day =
+			    CALCULATE(MIN('public v_portfolio_overview'[full_date]), ALLSELECTED('public v_portfolio_overview'[full_date]))
+			RETURN
+			    VAR this_day = MAX('public v_portfolio_overview'[full_date])
+			    VAR peak_so_far = CALCULATE(MAX('public v_portfolio_overview'[close]), 'public v_portfolio_overview'[full_date] >= first_day && 'public v_portfolio_overview'[full_date] <= this_day)
+			    VAR close_today = [Close_sum]
+			    RETURN DIVIDE(close_today, peak_so_far) - 1
+		lineageTag: 76a57949-9578-4539-af72-107805391099
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column full_date
 		dataType: dateTime
 		formatString: Long Date

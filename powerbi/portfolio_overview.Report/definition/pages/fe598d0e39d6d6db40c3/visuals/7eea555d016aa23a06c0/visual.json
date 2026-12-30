@@ -5,8 +5,8 @@
     "x": 0,
     "y": 0,
     "z": 1001,
-    "height": 901.64133738601822,
-    "width": 1063.5866261398176,
+    "height": 440.60790273556228,
+    "width": 833.06990881458967,
     "tabOrder": 1001
   },
   "visual": {
@@ -88,6 +88,34 @@
           ]
         }
       }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Annualised return vs volatility, per asset'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },

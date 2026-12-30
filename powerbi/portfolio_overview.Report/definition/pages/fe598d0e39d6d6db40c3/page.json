@@ -1,8 +1,20 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "fe598d0e39d6d6db40c3",
-  "displayName": "Page 2",
+  "displayName": "Risk",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "77e0780894d7e45225da",
+      "target": "7eea555d016aa23a06c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "77e0780894d7e45225da",
+      "target": "c6e6f878b00d7dab6525",
+      "type": "NoFilter"
+    }
+  ]
 }
