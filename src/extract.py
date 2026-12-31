@@ -19,6 +19,7 @@ def fetch_historical_data(ticker_list: list):
     ticker_historical_data = {}
     
     failed_ticker_list = []
+    errored_tickers = []
 
     # using memory because small set, would have to dynamically put it in the database if there were more tickers or more information
     for ticker in ticker_list:
@@ -37,9 +38,10 @@ def fetch_historical_data(ticker_list: list):
             else:
                 logger.info(f"{ticker} fetched successfully")
         except Exception as error:
-            logger.error(f"{ticker}: yfinance request failed: {error}")
+            logger.warning(f"{ticker}: yfinance request failed: {error}")
+            errored_tickers.append((ticker, str(error)))
 
-    return (ticker_historical_data, failed_ticker_list)
+    return (ticker_historical_data, failed_ticker_list, errored_tickers)
 
 
 
@@ -72,11 +74,14 @@ def get_dataframe(ticker_list: list):
     ticker , date , open , high , low , close , volume
     """
     # historical data fetch
-    ticker_historical_data, failed_ticker_list = fetch_historical_data(ticker_list)
+    ticker_historical_data, failed_ticker_list, errored_tickers_list = fetch_historical_data(ticker_list)
+    # check if anything was fetched at all
+    if (len(ticker_list) - len(failed_ticker_list) - len(errored_tickers_list)) == 0:
+        raise ValueError(f"No ticker could be fetched. No data: {failed_ticker_list}, errors: {errored_tickers_list}")
     # normalisation
     dataframe = normalise_historical_data(ticker_historical_data)
 
-    return (dataframe, failed_ticker_list)
+    return (dataframe, failed_ticker_list, errored_tickers_list)
 
 def get_raw_prices_dataframe() -> pd.DataFrame:
     """
@@ -100,7 +105,7 @@ def get_raw_prices_dataframe() -> pd.DataFrame:
 
 if __name__ == "__main__":
 
-    dataframe, failed_ticker_list = get_dataframe(config.TICKER_LIST)
+    dataframe, failed_ticker_list, errored_ticker_list = get_dataframe(config.TICKER_LIST)
     print("A QUICK LOOK AT THE DATAFRAME:\n\n")
     print(dataframe.head())
     print("\n\nDATAFRAME .INFO():\n\n")

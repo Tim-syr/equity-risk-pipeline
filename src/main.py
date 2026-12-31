@@ -6,6 +6,7 @@ import reconcile
 from pathlib import Path
 import logging
 import transform
+import sys
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -17,10 +18,11 @@ def call_pipeline(ticker_list: list):
     rest will be written as the function will expand.
     """
     logger.info("call_pipeline initiated")
-    dataframe, failed_ticker_list = extract.get_dataframe(ticker_list)
+    dataframe, failed_ticker_list, errored_ticker_list = extract.get_dataframe(ticker_list)
     raw_prices_list, rejected_list = validate.validate(dataframe)
-    load.load_data(raw_prices_list, rejected_list, failed_ticker_list)
+    load.load_data(raw_prices_list, rejected_list, failed_ticker_list, errored_ticker_list)
     logger.info("call_pipeline ended")
+    return failed_ticker_list, errored_ticker_list
 
 def upsert_reference_assets():
     """
@@ -50,6 +52,14 @@ def call_daily_metrics_pipeline():
 
 
 if __name__ == "__main__":
-    call_pipeline(config.TICKER_LIST)
+    failed_ticker_list, errored_ticker_list = call_pipeline(config.TICKER_LIST)
     call_daily_metrics_pipeline()
     load.load_fact_daily_prices()
+    # run all three stages, then ::warning:: per errored ticker, ::error:: per failed ticker, and sys.exit(1) if any ticker failed
+    for ticker, message in errored_ticker_list:
+        print(f"::warning:: {ticker}: yfinance request failed: {message}")
+
+    for ticker in failed_ticker_list:
+        print(f"::error:: {ticker} was not found and could not be included in the dataframe.")
+    if (len(failed_ticker_list) != 0):
+        sys.exit(1)

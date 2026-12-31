@@ -28,7 +28,7 @@ def insert_invalid_rows(cursor, rejected_list, source):
                     iterable_rejected_rows)
     logger.info("%d rows from %s written on rejected_rows", cursor.rowcount, source)
 
-def load_data(raw_prices_list, rejected_list, failed_ticker_list):
+def load_data(raw_prices_list, rejected_list, failed_ticker_list, errored_ticker_list=None):
     """
     Pushes the retrieved lists from the dataframe from local to the database using psycopg
     Cleaned and correct data goes into the raw_prices table, 
@@ -59,8 +59,15 @@ def load_data(raw_prices_list, rejected_list, failed_ticker_list):
             insert_invalid_rows(cursor, rejected_list, config.MAIN_API_SOURCE)
             failed_ticker_rows = []
             for ticker in failed_ticker_list:
-                failed_ticker_rows.append(({"ticker": ticker}, f"{ticker} was not found and could not be included in the dataframe."))
+                failed_ticker_rows.append(({"ticker": ticker, "error": f"{ticker} was not found and could not be included in the dataframe."}, f"{ticker} was not found and could not be included in the dataframe."))
             insert_invalid_rows(cursor, failed_ticker_rows, config.MAIN_API_SOURCE)
+
+            if (errored_ticker_list is None): 
+                errored_ticker_list = []
+            errored_ticker_rows = []
+            for ticker, message in errored_ticker_list:
+                errored_ticker_rows.append(({"ticker": ticker, "error": f"{ticker}: yfinance request failed: {message}"}, f"{ticker}: yfinance request failed: {message}"))
+            insert_invalid_rows(cursor, errored_ticker_rows, config.MAIN_API_SOURCE)
 
 def load_company_information_data(correct_information_list: list, rejected_list: list):
     """
@@ -158,6 +165,6 @@ def load_fact_daily_prices():
 
 
 if __name__ == "__main__":
-    dataframe, failed_ticker_list = extract.get_dataframe(config.TICKER_LIST)
+    dataframe, failed_ticker_list, errored_ticker_list = extract.get_dataframe(config.TICKER_LIST)
     raw_prices_list, rejected_list = validate.validate(dataframe)
-    load_data(raw_prices_list, rejected_list, failed_ticker_list)
+    load_data(raw_prices_list, rejected_list, failed_ticker_list, errored_ticker_list)
