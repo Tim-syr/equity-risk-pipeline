@@ -83,7 +83,7 @@ flowchart LR
 | 3 | Financial indicators and tests | done |
 | 4 | Star schema, coherence checks | done |
 | 5–6 | Power BI reporting: overview and risk pages | done |
-| 7 | Automation (GitHub Actions) | to do |
+| 7 | Automation (GitHub Actions) | in progress |
 | 8 | Documentation and finalisation | to do |
 
 ## Reporting
