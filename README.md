@@ -1,10 +1,13 @@
 # Portfolio risk monitoring pipeline
 
+[![Daily ingestion](https://github.com/Tim-syr/equity-risk-pipeline/actions/workflows/daily_pipeline_call.yml/badge.svg)](https://github.com/Tim-syr/equity-risk-pipeline/actions/workflows/daily_pipeline_call.yml)
+[![Tests](https://github.com/Tim-syr/equity-risk-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/Tim-syr/equity-risk-pipeline/actions/workflows/tests.yml)
+
 A data pipeline that ingests daily equity prices for ten CAC 40 companies, controls their
 quality, reconciles them with a deliberately imperfect reference file, and loads everything
 into a hosted PostgreSQL database. It then computes daily risk indicators, models
-everything as a star schema, and reports on it in a two-page Power BI report. Automation
-comes next.
+everything as a star schema, and reports on it in a two-page Power BI report. It runs on
+its own every weekday morning with GitHub Actions.
 
 This is a portfolio project built over a few months while preparing applications for a data
 apprenticeship. Every design choice is recorded in [docs/Decisions.md](docs/Decisions.md),
@@ -20,7 +23,7 @@ and the problems met along the way in [docs/Difficulties.md](docs/Difficulties.m
 - yfinance 1.7
 - pytest 9.2
 - Power BI Desktop (`.pbip` project format, DAX measures)
-- Planned: GitHub Actions
+- GitHub Actions (scheduled pipeline run, tests on every push)
 
 ## How it works
 
@@ -83,7 +86,7 @@ flowchart LR
 | 3 | Financial indicators and tests | done |
 | 4 | Star schema, coherence checks | done |
 | 5–6 | Power BI reporting: overview and risk pages | done |
-| 7 | Automation (GitHub Actions) | in progress |
+| 7 | Automation (GitHub Actions) | done |
 | 8 | Documentation and finalisation | to do |
 
 ## Reporting
@@ -155,9 +158,32 @@ and the fact table holds one row per asset and trading day.
 
 Empty cells become `NULL` before validation. A rejected row is stored with its original, un-normalised values.
 
+## Automation
+
+Two GitHub Actions workflows, in `.github/workflows/`:
+
+- **`daily_pipeline_call.yml`** runs `src/main.py` at 04:17 UTC from Tuesday to Saturday,
+  so each trading day's close is collected the next morning, once yfinance has settled it.
+  It can also be started by hand. The connection string is a repository secret, passed to
+  the run as an environment variable: no credential is ever in the repository.
+- **`tests.yml`** runs the pytest suite on every push and pull request.
+
+The pipeline decides the colour of the run through its exit code:
+
+| Situation | Run | Email |
+|---|---|---|
+| A row fails validation | green, the row is in `rejected_rows` | no |
+| yfinance raises an error for a ticker (usually the network) | green with a warning; the ticker and the error are in `rejected_rows` | no |
+| yfinance returns no data for a ticker after retries (delisted, renamed) | red, the ticker is named in the error | yes |
+| No ticker could be fetched, or the database is unreachable | red | yes |
+
+When only some tickers fail, the others are still loaded before the run ends. A missed day
+is not lost: every run fetches five years of history and the upserts fill any gap.
+
 ## Repository layout
 
 ```
+.github/ GitHub Actions workflows: the daily pipeline run and the tests
 data/   reference_assets.csv, the hand-typed, deliberately messy reference file
 docs/   decisions, difficulties, known issues, PDF export of the report, screenshots
 powerbi/ Power BI report as a .pbip project (report pages and semantic model with the DAX measures)
