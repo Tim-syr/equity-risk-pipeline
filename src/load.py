@@ -109,9 +109,9 @@ def load_daily_metrics(dataframe_todict: list[dict]):
             cursor.executemany("INSERT INTO daily_metrics (ticker, date, log_change, volatility_21, drawdown) \
                                     VALUES (%(ticker)s, %(date)s, %(log_change)s, %(volatility_21)s, %(drawdown)s) \
                                     ON CONFLICT (ticker, date) DO UPDATE SET log_change = EXCLUDED.log_change, volatility_21 = EXCLUDED.volatility_21, drawdown = EXCLUDED.drawdown, updated_at = now() \
-                                        WHERE daily_metrics.log_change IS DISTINCT FROM EXCLUDED.log_change\
-                                        OR daily_metrics.volatility_21 IS DISTINCT FROM EXCLUDED.volatility_21\
-                                        OR daily_metrics.drawdown IS DISTINCT FROM EXCLUDED.drawdown",
+                                        WHERE ((abs(daily_metrics.log_change - EXCLUDED.log_change) > 1e-12 OR daily_metrics.log_change IS NULL OR EXCLUDED.log_change IS NULL) AND daily_metrics.log_change IS DISTINCT FROM EXCLUDED.log_change)\
+                                        OR ((abs(daily_metrics.volatility_21 - EXCLUDED.volatility_21) > 1e-12 OR daily_metrics.volatility_21 IS NULL OR EXCLUDED.volatility_21 IS NULL) AND daily_metrics.volatility_21 IS DISTINCT FROM EXCLUDED.volatility_21)\
+                                        OR ((abs(daily_metrics.drawdown - EXCLUDED.drawdown) > 1e-12 OR daily_metrics.drawdown IS NULL OR EXCLUDED.drawdown IS NULL) AND daily_metrics.drawdown IS DISTINCT FROM EXCLUDED.drawdown)",
                                     dataframe_todict)
 
             logger.info("%d rows written on daily_metrics", cursor.rowcount)
