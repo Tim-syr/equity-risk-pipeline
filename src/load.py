@@ -165,6 +165,4 @@ def load_fact_daily_prices():
 
 
 if __name__ == "__main__":
-    dataframe, failed_ticker_list, errored_ticker_list = extract.get_dataframe(config.TICKER_LIST)
-    raw_prices_list, rejected_list = validate.validate(dataframe)
-    load_data(raw_prices_list, rejected_list, failed_ticker_list, errored_ticker_list)
+    pass

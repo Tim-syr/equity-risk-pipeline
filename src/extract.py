@@ -105,8 +105,4 @@ def get_raw_prices_dataframe() -> pd.DataFrame:
 
 if __name__ == "__main__":
 
-    dataframe, failed_ticker_list, errored_ticker_list = get_dataframe(config.TICKER_LIST)
-    print("A QUICK LOOK AT THE DATAFRAME:\n\n")
-    print(dataframe.head())
-    print("\n\nDATAFRAME .INFO():\n\n")
-    dataframe.info()
+    pass
