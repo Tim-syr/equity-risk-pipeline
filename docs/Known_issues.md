@@ -1,24 +1,11 @@
 # Known issues
 
-Problems identified but deliberately postponed until the mandatory steps are done.
-
-### All tickers return an empty DataFrame: the run crashes
-If yfinance returns no data for every ticker (yfinance down or blocking requests, or a
-wrong `TICKER_LIST`), `normalise_historical_data` in `src/extract.py` fails with
-`KeyError: "['Dividends', 'Stock Splits'] not found in axis"`: an empty DataFrame from
-`history()` has none of the expected columns. The crash happens before `load`, so the
-failed tickers are never recorded in `rejected_rows`.
-Related: empty DataFrames are still stored in `ticker_historical_data`; removing them
-would make `pd.concat` fail with `No objects to concatenate` in the same situation.
-Confirmed with yfinance 1.7.0: a network outage does not raise an exception, `history()`
-returns an empty DataFrame, exactly as for a delisted ticker. The retry
-(`MAX_RETRIES` in `src/config.py`) absorbs short outages, but during a longer one every
-ticker comes back empty and the run hits this crash, with nothing recorded.
+Problems identified and known limitations of the project.
 
 ### Gaps in price history are not detected
 A gap is a day on which the other tickers have a price and one ticker has none (the row
 does not exist, so there is no NULL to look for). Weekends and market holidays are not
-gaps: no ticker has a price on those days. Planned as a data quality check in Power BI.
+gaps: no ticker has a price on those days. Check 1 in sql/checks/step4_coherence.sql detects a wrong count; finding which ticker and day is manual
 
 ### Renamed tickers have to be manually updated in dim_asset
 The machinery isn't built because for tickers from CAC 40, it's very rare and would take 2 single lines of UPDATE whenever it happens. 
@@ -31,3 +18,7 @@ As said in the previous entry, we may have an unknown ticker with asset_id = -1.
 
 ### Adding or removing a ticker from the defined ticker_list causes check incoherence
 For example, number_of_entries_in_fact_table check from step4_coherence.sql would be lower than expected, because we would have less entries for a new ticker, or not enough for a removed one. That gap has to be calculated beforehand in order to have the correct reading of the outputs of that test.
+
+### Overview screen of Power BI is slightly misleading
+Data is often misleading. Here, the "number of traded shares" is misleading because a company with cheap shares will register much more trades than a company with expensive shares, when both have the same total money value move. 
+The "by sector" filter is also misleading because it's based on 10 poor tickers (even if that's a limitation due to the chosen portfolio, it's worth mentioning for the examples shown).

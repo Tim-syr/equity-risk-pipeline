@@ -24,3 +24,13 @@ It was a bit complicated to assign a role to each file: who will run the connect
 
 ### Sql and star schema
 I didn't know what star schema was at all! So I took a short course to understand the concepts. Implementing it concretely in sql took therefor longer. Add my rusty sql skills in, and you have the recipe for struggle. After the step 4 started, it took 6hours for the 2 first sql scripts to appear. However, the last ones were written almost in one go, which was very satisfying. 
+
+# Step 5-6: Power BI reporting: overview and risk pages
+
+### DAX, the power BI language
+While Power BI was very intuitive, each measure had to be written in DAX. I had to learn it and I was mostly struggling with subtleties around the ALLSELECTED('..'[full_date]): how do I properly make my report page with a slider to change the period studied? But in the end, when defining variables well, it narrows down to using the right filters.
+
+# Step 7: Automation (GitHub Actions)
+
+### machine specifications
+Most of this step was very straightforward. However, after I wrote the main pipeline call .yml file, about 10 000 rows were rewritten with no new data, after the first GitHub run. Turns out it was because of different roundings done by Linux, which differed from my Windows machine (it did work on my machine!). It made me go dive back into the months old python code to have the upsert actually only update the value when it's different with a given tolerance. Also had to refactor old functions to make it cleanly return the error for the red flag cases.
