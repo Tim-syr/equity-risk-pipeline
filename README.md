@@ -37,7 +37,7 @@ flowchart LR
     extract --> validate["validate.py<br/>Pydantic checks per row"]
     validate --> load["load.py<br/>upsert"]
     load --> raw[("raw_prices")]
-    extract -- "no data" --> rej[("rejected_rows")]
+    extract -- "no data or request error" --> rej[("rejected_rows")]
     validate -- "invalid" --> rej
 ```
 
@@ -70,7 +70,8 @@ flowchart LR
 
 - **Idempotent loads.** Running the pipeline twice inserts nothing new. Every load uses
   `INSERT ... ON CONFLICT DO UPDATE`, and a row is only rewritten (and its `updated_at`
-  moved) when a value really changed.
+  moved) when a value really changed: prices and indicators are compared with a small
+  tolerance, so floating-point noise (from yfinance, or between machines) is not a change.
 - **Rejected data is traced, never dropped.** Invalid rows are stored as JSON with their
   rejection reason. A recurring problem increments `times_seen` instead of creating a
   duplicate.
@@ -87,7 +88,7 @@ flowchart LR
 | 4 | Star schema, coherence checks | done |
 | 5–6 | Power BI reporting: overview and risk pages | done |
 | 7 | Automation (GitHub Actions) | done |
-| 8 | Documentation and finalisation | to do |
+| 8 | Documentation and finalisation | done |
 
 ## Reporting
 
@@ -112,11 +113,74 @@ so far in the period), and a red alert on assets whose average volatility is 25 
 
 ## Data model
 
+In the diagrams, `PK` is a primary key, `FK` a foreign key and `UK` a unique column. Solid
+lines are foreign keys enforced by the database; dashed lines show where the data of one
+table is loaded from, without a constraint.
+
+**Ingestion tables**, filled by the Python pipeline:
+
+```mermaid
+erDiagram
+    sources ||--o{ rejected_rows : "source"
+    raw_prices ||..o| daily_metrics : "same (ticker, date)"
+    raw_prices ||..o| fact_daily_prices : "loaded into"
+    daily_metrics ||..o| fact_daily_prices : "loaded into"
+    company_information ||..o| dim_asset : "loaded into"
+
+    raw_prices {
+        varchar(10) ticker PK
+        date date PK
+        numeric open
+        numeric high
+        numeric low
+        numeric close
+        bigint volume
+        timestamp ingested_at
+        timestamp updated_at
+    }
+    daily_metrics {
+        varchar(10) ticker PK
+        date date PK
+        double_precision log_change
+        double_precision volatility_21
+        double_precision drawdown
+        timestamp ingested_at
+        timestamp updated_at
+    }
+    company_information {
+        varchar(10) ticker PK
+        text company_name
+        text sector
+        varchar(12) isin
+        timestamp ingested_at
+        timestamp updated_at
+    }
+    rejected_rows {
+        bigint id PK "identity"
+        text source FK
+        jsonb raw_data "unique with source"
+        text rejection_reason
+        integer times_seen
+        timestamptz rejected_at
+    }
+    sources {
+        text source_name PK
+    }
+    fact_daily_prices {
+        integer date_id PK, FK
+        integer asset_id PK, FK
+    }
+    dim_asset {
+        integer asset_id PK
+        text ticker UK
+    }
+```
+
 | Table | Content | Key |
 |---|---|---|
 | `raw_prices` | Daily open, high, low, close, volume (adjusted for splits and dividends) | `(ticker, date)` |
 | `company_information` | Company name, sector, ISIN per ticker, from the reference file | `ticker` |
-| `rejected_rows` | Any row that failed validation, as JSONB, with reason and `times_seen` | identity `id`, unique `(source, raw_data)` |
+| `rejected_rows` | Any row that failed validation, and any ticker yfinance could not provide, as JSONB, with reason and `times_seen` | identity `id`, unique `(source, raw_data)` |
 | `sources` | Allowed values for `rejected_rows.source` | `source_name` |
 | `daily_metrics` | Log change, 21-day annualised volatility and drawdown per ticker and day | `(ticker, date)` |
 
@@ -124,6 +188,45 @@ Prices are stored as `NUMERIC` rather than floating point, so that decimal value
 Calculated indicators are `DOUBLE PRECISION`.
 
 ### Star schema (step 4)
+
+```mermaid
+erDiagram
+    dim_date ||--o{ fact_daily_prices : "date_id"
+    dim_asset ||--o{ fact_daily_prices : "asset_id"
+    euronext_holidays |o..o| dim_date : "sets is_trading_day"
+
+    fact_daily_prices {
+        integer date_id PK, FK
+        integer asset_id PK, FK
+        numeric close
+        bigint volume
+        double_precision log_change
+        double_precision volatility_21
+        double_precision drawdown
+    }
+    dim_date {
+        integer date_id PK "YYYYMMDD"
+        date full_date UK
+        integer year
+        integer quarter
+        integer month
+        integer day_of_week "1 = Monday"
+        boolean is_trading_day
+    }
+    dim_asset {
+        integer asset_id PK "identity, -1 = unknown"
+        text ticker UK
+        varchar(12) isin
+        text company_name
+        text sector
+        varchar(2) country
+        varchar(3) currency
+    }
+    euronext_holidays {
+        date date PK
+        text name
+    }
+```
 
 Coherence checks for the model are in `sql/checks/step4_coherence.sql`: every fact date
 exists in `dim_date`, every ticker on the unknown member is explained by a reference reject,
@@ -145,7 +248,8 @@ and the fact table holds one row per asset and trading day.
 - Prices are strictly positive and not NaN.
 - The volume isn't negative.
 - `low ≤ open, close ≤ high`.
-- A ticker for which yfinance returns no data is recorded as a reject.
+- A ticker for which yfinance returns no data, or whose request raises an error, is recorded
+  as a reject, with the error message when there is one.
 
 **Reference file** (`src/reconcile.py`): normalised with pandas, then validated with Pydantic.
 
@@ -173,12 +277,14 @@ The pipeline decides the colour of the run through its exit code:
 | Situation | Run | Email |
 |---|---|---|
 | A row fails validation | green, the row is in `rejected_rows` | no |
-| yfinance raises an error for a ticker (usually the network) | green with a warning; the ticker and the error are in `rejected_rows` | no |
-| yfinance returns no data for a ticker after retries (delisted, renamed) | red, the ticker is named in the error | yes |
+| yfinance raises an error for a ticker | green with a warning; the ticker and the error are in `rejected_rows` | no |
+| yfinance returns no data for a ticker after retries | red, the ticker is named in the error | yes |
 | No ticker could be fetched, or the database is unreachable | red | yes |
 
-When only some tickers fail, the others are still loaded before the run ends. A missed day
-is not lost: every run fetches five years of history and the upserts fill any gap.
+An empty answer is treated as the serious case because it can mean a delisted or renamed
+ticker, but yfinance also answers empty during a network outage that outlasts the retries,
+so a red run is not always a problem with the ticker itself. When only some tickers fail,
+the others are still loaded before the run ends. A missed day is not lost: every run fetches five years of history and the upserts fill any gap.
 
 ## Repository layout
 
